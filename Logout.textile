@@ -1,0 +1,7 @@
+Método para efetuar o logout no Epp!
+
+public void Logout()
+        {
+            var logingCmd = new Logout();
+            _service.Execute(logingCmd);
+        }
