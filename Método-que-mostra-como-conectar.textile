@@ -1,0 +1,16 @@
+A registro.br fornece os arquivos para que você gere os certificados de teste.
+
+public void Conectar()
+        {
+            string pathClientp12 = Path.Combine(System.Web.Hosting.HostingEnvironment.ApplicationPhysicalPath, "App_Data\\client.p12");
+            string pathClient = Path.Combine(System.Web.Hosting.HostingEnvironment.ApplicationPhysicalPath, "App_Data\\client.der");
+            string pathRoot = Path.Combine(System.Web.Hosting.HostingEnvironment.ApplicationPhysicalPath, "App_Data\\root.der");
+            X509Certificate2 clientCertificate = new X509Certificate2(pathClientp12, "123456");
+            X509Certificate x509 = X509Certificate.CreateFromCertFile(pathClient);
+            X509Certificate x5091 = X509Certificate.CreateFromCertFile(pathRoot);
+            X509CertificateCollection certs = new X509CertificateCollection { clientCertificate, x509, x5091 };
+            _tcpTransport = new TcpTransport("beta.registro.br", 700, null, certs, true);
+
+            _service = new Service(_tcpTransport);
+            _service.Connect();
+}
