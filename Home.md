@@ -1,13 +1,11 @@
-Welcome to the EppLib.NicBR wiki!
-
-
-Um pequeno tutorial de como funciona a biblioteca.
+# Um pequeno tutorial de como funciona a biblioteca.
 
 ====
         private static TcpTransport _tcpTransport;
         private Service _service;
         private readonly string _originatingIpAddress = "Ip de origem";
 
+## Como conectar
                 public void Conectar()
         {
             string pathClientp12 = Path.Combine(System.Web.Hosting.HostingEnvironment.ApplicationPhysicalPath, "App_Data\\client.p12");
@@ -22,17 +20,23 @@ Um pequeno tutorial de como funciona a biblioteca.
             _service.Connect();
         }
 
+## Hello
+
         public void Hello()
         {
             var resposnse = new Hello();
             _service.Execute(resposnse);
         }
 
+## Logout
+
         public void Logout()
         {
             var logingCmd = new Logout();
             _service.Execute(logingCmd);
         }
+
+## Autenticar
 
         public void Autenticar()
         {
@@ -70,7 +74,9 @@ Um pequeno tutorial de como funciona a biblioteca.
             {
                 throw new ApplicationException("Authentication failed");
             }
-        }       
+        }   
+    
+## Criar um Contato
 
         public string CriarContato()
         {
@@ -98,12 +104,17 @@ Um pequeno tutorial de como funciona a biblioteca.
             return response.Xml;
         }
 
+## Recuperar informações de um contato
+
         public string InfoContato(string id)
         {
             var check = new ContactInfo(id);
             var response = _service.Execute(check);
             return response.Xml;
         }
+
+## Alterar dados de um contato
+
         public string AlterarContato(string id)
         {
             var registrantContactCmd = new ContactUpdate(id)
@@ -130,6 +141,8 @@ Um pequeno tutorial de como funciona a biblioteca.
             return response.Xml;
         }
 
+## Verificar se uma empresa está cadastrada
+
         public string ChecarEmpresa(string id, string documento)
         {
             var check = new ContactCheck(id);
@@ -137,6 +150,8 @@ Um pequeno tutorial de como funciona a biblioteca.
             var response = _service.Execute(check);
             return response.Xml;
         }
+
+## Cadastrar uma empresa
 
         public string CriarEmpresa(string documento, string idContato)
         {
@@ -165,6 +180,8 @@ Um pequeno tutorial de como funciona a biblioteca.
             return response.Xml;
         }
 
+## Recuperar informações de uma empresa
+
         public string InfoEmpresa(string id, string documento)
         {
             var check = new ContactInfo(id);
@@ -173,12 +190,16 @@ Um pequeno tutorial de como funciona a biblioteca.
             return response.Xml;
         }
 
+## Checar se um domínio está disponível
+
         public string ChecarDominio(string dominio)
         {
             var domainCheckCmd = new DomainCheck(dominio.Trim().Replace("www.", ""));
             var responseDomain = _service.Execute(domainCheckCmd);
             return responseDomain.Xml;
         }
+
+## Registra um domínio
 
         public string RegistrarDominio(string dominio, string documento)
         {
@@ -191,6 +212,8 @@ Um pequeno tutorial de como funciona a biblioteca.
             return response.Xml;
         }
 
+## Obter informações de um tícket ou dominio
+
         public string TicketInfo(string dominio, string ticket)
         {
             var domainCreateCmd = new DomainInfo(dominio.Trim().Replace("www.", ""));
@@ -198,6 +221,8 @@ Um pequeno tutorial de como funciona a biblioteca.
             var response = _service.Execute(domainCreateCmd);
             return response.Xml;
         }
+
+## Altera dados de um ticket ou dominio
 
         public string TicketUpdate(string dominio, string ticket)
         {
@@ -213,12 +238,16 @@ Um pequeno tutorial de como funciona a biblioteca.
             return response.Xml;
         }
 
+## Recuperar e ler mensagens do poll
+
         public string Poll(string tipo, string id)
         {
             var domainCreateCmd = new Poll { Type = tipo, MessageId = id };
             var response = _service.Execute(domainCreateCmd);
             return response.Xml;
         }
+
+## Alterar dados de uma empresa
 
         public string AlterarEmpresa(string idContato, string documento)
         {
@@ -248,12 +277,16 @@ Um pequeno tutorial de como funciona a biblioteca.
             return response.Xml;
         }
 
+## Obter informações de um domínio
+
         public string InfoDominio(string dominio)
         {
             var domainCreateCmd = new DomainInfo(dominio.Trim().Replace("www.", ""));
             var response = _service.Execute(domainCreateCmd);
             return response.Xml;
         }
+
+## Renovar um dominio
 
         public string DominioRenovar(string dominio, string data)
         {
@@ -262,12 +295,16 @@ Um pequeno tutorial de como funciona a biblioteca.
             return response.Xml;
         }
 
+## Deletar um dominio
+
         public string DominioDelete(string dominio)
         {
             var domainCreateCmd = new DomainDelete(dominio.Trim().Replace("www.", ""));
             var response = _service.Execute(domainCreateCmd);
             return response.Xml;
         }
+
+## Atualizar contatos de um domínio
 
         public string DominioUpdateContato(string dominio, string idContato, string idContatoAntigo)
         {
@@ -278,6 +315,7 @@ Um pequeno tutorial de como funciona a biblioteca.
             return response.Xml;
         }
 
+## Ativar renovação automática de domínio
 
         public string DominioRenovacaoAutomatica(string dominio, string renovacao)
         {
