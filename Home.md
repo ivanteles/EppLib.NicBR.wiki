@@ -4,7 +4,7 @@ Welcome to the EppLib.NicBR wiki!
 Um pequeno tutorial de como funciona a biblioteca.
 
 Funções:
-* [Conectar](https://github.com/ivanteles/EppLib.NicBR/wiki/M%C3%A9todo-que-mostra-como-conectar)
+* [Conectar](https://github.com/ivanteles/EppLib.NicBR/wiki/Conectar)
 * Logout
 * Autenticar
 * Autenticar trocando a senha
