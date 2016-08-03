@@ -325,3 +325,6 @@
             return response.Xml;
         }
 ====
+
+Dica importante: para converter os arquivos PEM segue um ótimo link:
+https://www.sslshopper.com/ssl-converter.html
